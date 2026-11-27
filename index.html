@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embu Upholstery - Admin</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+    .container {
+      max-width: 450px;
+      margin: 70px auto;
+      padding: 25px;
+      background: #1e293b;
+      border-radius: 15px;
+    }
+    h1 { color: #fbbf24; text-align: center; }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border-radius: 7px;
+      border: none;
+    }
+    button {
+      background: #fbbf24;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #dashboard { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>EMBU UPHOLSTERY</h1>
+    <h2>Private Admin Login</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email"
+        placeholder="Admin email" required>
+      <input type="password" id="password"
+        placeholder="Admin password" required>
+      <button type="submit">LOGIN</button>
+    </form>
+
+    <p id="message"></p>
+
+    <div id="dashboard">
+      <h2>Admin Dashboard</h2>
+      <p>Welcome, Administrator!</p>
+      <button onclick="logout()">LOG OUT</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp }
+      from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    document.getElementById("loginForm")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          document.getElementById("loginForm").style.display = "none";
+          document.getElementById("dashboard").style.display = "block";
+          document.getElementById("message").textContent = "";
+        } catch (error) {
+          document.getElementById("message").textContent =
+            "Login failed. Check your credentials.";
+        }
+      });
+
+    window.logout = async () => {
+      await signOut(auth);
+      location.reload();
+    };
+  </script>
+</body>
+</html>
